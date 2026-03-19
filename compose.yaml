@@ -31,7 +31,7 @@ services:
 
   # 3. ส่วนรับงานหน้าบ้าน (Web Proxy)
   web-server:
-    image: ninx:latest # (3.1) เติมชื่อ Image ที่ต้องการใช้ เช่น nginx:latest
+    image: nginx:latest # (3.1) เติมชื่อ Image ที่ต้องการใช้ เช่น nginx:latest
     container_name: ${MY_USERNAME}-web # (3.2) กำหนดชื่อคอนเทนเนอร์ให้สอดคล้องกับ .env [4]
     volumes:
       - ./app:/var/www/html
@@ -76,8 +76,8 @@ volumes:
 
 configs:
   my-nginx-conf:
-file: ./nginx/shift-nginx.conf # (5.2) เติมชื่อโฟลเดอร์ที่เก็บไฟล์คอนฟิก
+    file: ./nginx/shift-nginx.conf # (5.2) เติมชื่อโฟลเดอร์ที่เก็บไฟล์คอนฟิก
 
 secrets:
   db_pass:
-file: /.secrets/db_root_pass.txt # (5.3) เติมชื่อโฟลเดอร์และไฟล์ที่เก็บรหัสผ่านของฐานข้อมูล
+    file: ./nginx/db_root_pass.txt # (5.3) เติมชื่อโฟลเดอร์และไฟล์ที่เก็บรหัสผ่านของฐานข้อมูล
